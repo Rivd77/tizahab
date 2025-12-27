@@ -1,19 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Tizahab</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind output -->
+<link href="{% static 'css/dist/styles.css' %}" rel="stylesheet">
+
+    <title>{% block title %}Tizahab{% endblock %}</title>
 </head>
-<body>
+<body class="bg-gray-50">
 
-    <!-- Navbar -->
-    <header>
-        <h2>Tizahab</h2>
-    </header>
-
-    <!-- Dynamic content -->
     {% block content %}
     {% endblock %}
 
