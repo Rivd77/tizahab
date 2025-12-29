@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create Account - Tizahab{% endblock %}
+
+{% block content %}
+
+<div class="w-full min-h-screen flex items-center justify-center 
+            bg-gradient-to-b from-fuchsia-400 via-fuchsia-800 to-violet-600 py-10">
+
+    <div class="w-[450px] bg-white/95 shadow-2xl rounded-3xl px-10 py-12 relative">
+
+        <div class="flex flex-col items-center mb-6">
+            <img src="{% static 'images/logos/riyadh_logo.png' %}" class="w-32 h-16 object-contain mb-3">
+            <img src="{% static 'images/logos/tizahab_logo.svg' %}" class="w-36 object-contain">
+        </div>
+
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <p class="text-red-600 text-center text-sm">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="flex bg-gray-100 rounded-2xl p-1 mb-8">
+            <a href="{% url 'login' %}"
+                class="flex-1 text-gray-600 py-2 font-semibold text-center hover:text-fuchsia-700">
+                Login
+            </a>
+            <button class="flex-1 bg-white text-fuchsia-800 rounded-xl py-2 shadow font-semibold">
+                Create Account
+            </button>
+        </div>
+        {% if form.errors %}
+        <div class="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">
+            {% for field, errors in form.errors.items %}
+            {% for error in errors %}
+            <p>• {{ error }}</p>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label class="text-sm text-neutral-900">Full Name</label>
+                <div class="relative mt-1">
+                    <img src="{% static 'images/login/userIcon.svg' %}"
+                        class="w-5 h-5 absolute left-3 top-3 opacity-70">
+                    <input name="full_name" type="text" placeholder="Enter your name" class="w-full bg-gray-100 py-3 pl-10 pr-3 rounded-lg 
+                               text-sm outline-none focus:ring-2 focus:ring-fuchsia-300" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-neutral-900">Email Address</label>
+                <div class="relative mt-1">
+                    <img src="{% static 'images/login/emailIcon.svg' %}"
+                        class="w-5 h-5 absolute left-3 top-3 opacity-70">
+                    <input name="email" type="email" placeholder="your@email.com" class="w-full bg-gray-100 py-3 pl-10 pr-3 rounded-lg 
+                               text-sm outline-none focus:ring-2 focus:ring-fuchsia-300" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-neutral-900">Password</label>
+                <div class="relative mt-1">
+                    <img src="{% static 'images/login/lockIcon.svg' %}"
+                        class="w-5 h-5 absolute left-3 top-3 opacity-70">
+                    <input name="password1" type="password" placeholder="Enter your password" class="w-full bg-gray-100 py-3 pl-10 pr-3 rounded-lg 
+                               text-sm outline-none focus:ring-2 focus:ring-fuchsia-300" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-sm text-neutral-900">Confirm Password</label>
+                <div class="relative mt-1">
+                    <img src="{% static 'images/login/lockIcon.svg' %}"
+                        class="w-5 h-5 absolute left-3 top-3 opacity-70">
+                    <input name="password2" type="password" placeholder="Confirm your password" class="w-full bg-gray-100 py-3 pl-10 pr-3 rounded-lg 
+                               text-sm outline-none focus:ring-2 focus:ring-fuchsia-300" required>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-lg bg-gradient-to-b from-fuchsia-800 to-violet-600 
+                       text-white font-bold shadow-md hover:opacity-95 transition">
+                Create Account
+            </button>
+
+            <button type="button" class="w-full py-3 rounded-lg border border-gray-300 
+                       text-neutral-900 font-bold hover:bg-gray-50">
+                Continue as Guest
+            </button>
+
+        </form>
+
+        <div class="relative my-8">
+            <div class="border-t border-gray-300"></div>
+            <div class="absolute inset-0 flex justify-center">
+                <span class="bg-white px-3 text-gray-500 text-sm">Or continue with</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col space-y-3">
+
+            <button class="flex items-center justify-center gap-2 w-full py-2 border 
+                           border-black/10 rounded-lg bg-white hover:bg-gray-50">
+                <img src="{% static 'images/login/googleIcon.svg' %}" class="w-5 h-5">
+                <span class="text-sm text-neutral-900">Google</span>
+            </button>
+
+            <button class="flex items-center justify-center gap-2 w-full py-2 border 
+                           border-black/10 rounded-lg bg-white hover:bg-gray-50">
+                <img src="{% static 'images/login/facebookIcon.svg' %}" class="w-5 h-5">
+                <span class="text-sm text-neutral-900">Facebook</span>
+            </button>
+
+        </div>
+
+        <p class="text-xs text-center text-gray-500 mt-6">
+            By creating an account, you agree to our Terms of Service and Privacy Policy
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}
