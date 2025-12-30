@@ -50,39 +50,33 @@ python manage.py migrate
 
 # 5. Run the development server
 python manage.py runserver
-
-Open the application in your browser:
-
+```
+### Open the application in your browser:
 http://127.0.0.1:8000/
 
-🧪 Testing
+---
 
-Functional testing for core features
+## 🧪 Testing
+- Functional testing for core features
+- Manual test cases based on user scenarios
+- Test results documented as part of Graduation Project II
 
-Manual test cases based on user scenarios
+---
 
-Test results documented as part of Graduation Project II
+## 👩‍💻 Team Members
+- Majd Mohammed Alharbi
+- Lujain Abdulaziz Aldokhi
+- Rand Fahad Alshareef
+- Yara Abdullah Alsyefi
 
-📸 Demo & Screenshots
-
-Screenshots and demo instructions will be added after completing the final implementation and deployment phases.
-
-👩‍💻 Team Members
-
-Majd Mohammed Alharbi
-
-Lujain Abdulaziz Aldokhi
-
-Rand Fahad Alshareef
-
-Yara Abdullah Alsyefi
-
+---
 🎓 Academic Context
 
 This project is developed as part of Graduation Project II
 College of Computer and Information Sciences
 Princess Nourah bint Abdulrahman University
 
+---
 📄 License
 
 This project is developed for academic purposes.
