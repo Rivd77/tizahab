@@ -21,24 +21,26 @@ ALLOWED_HOSTS = []
 # ---------------------------------------------------------
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    # Django
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 
-    # Project Apps
-    'users',
-    'events',
-    'itinerary',
-    'offers',
-    'dashboard',
+    # Local apps
+    "users.apps.UsersConfig",
+    "events.apps.EventsConfig",
+    "itinerary.apps.ItineraryConfig",
+    "offers.apps.OffersConfig",
+    "dashboard.apps.DashboardConfig",
 
     # Tailwind
-    'tailwind',
-    'theme',
+    "tailwind",
+    "theme.apps.ThemeConfig",
 ]
+
 
 TAILWIND_APP_NAME = 'theme'
 
