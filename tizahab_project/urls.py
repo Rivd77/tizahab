@@ -3,10 +3,11 @@ from django.urls import path, include
 from django.shortcuts import render
 
 def home(request):
-    return render(request, "home.html")  # Temporary home page
+    return render(request, "home.html")  
 
 urlpatterns = [
-    path("", include("users.urls")),   # Login page
-    path("", home, name="home"),       # Default home (you can change it later)
+    path("", include("users.urls")),                
+    path("api/itinerary/", include("itinerary.urls")),  
+    path("", home, name="home"),                     
     path("admin/", admin.site.urls),
 ]

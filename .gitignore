@@ -11,3 +11,5 @@ db.sqlite3
 # OS / Editor
 .DS_Store
 .vscode/
+venv/
+type

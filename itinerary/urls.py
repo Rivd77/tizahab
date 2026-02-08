@@ -1,5 +1,6 @@
 from django.urls import path
+from .views import GenerateDailyPlanAPIView
 
 urlpatterns = [
-    # Daily plan and itinerary URLs will be added here
+    path("daily-plan/generate/", GenerateDailyPlanAPIView.as_view(), name="generate-daily-plan"),
 ]

@@ -35,6 +35,8 @@ INSTALLED_APPS = [
     "itinerary.apps.ItineraryConfig",
     "offers.apps.OffersConfig",
     "dashboard.apps.DashboardConfig",
+    "rest_framework",
+
 
     # Tailwind
     "tailwind",
